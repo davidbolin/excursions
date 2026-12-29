@@ -75,7 +75,7 @@
 #' @return `contourmap.inla` returns an object of class "excurobj" with the
 #' same elements as returned by `contourmap`.
 #' @note This function requires the `INLA` package, which is not a CRAN
-#' package.  See <https://www.r-inla.org/download-install> for easy
+#' package.  See <https://www.r-inla.org/download/> for easy
 #' installation instructions.
 #' @author David Bolin \email{davidbolin@@gmail.com}
 #' @details
@@ -201,7 +201,7 @@ contourmap.inla <- function(result.inla,
   if (!requireNamespace("INLA", quietly = TRUE)) {
     stop(paste0(
       "This function requires the INLA package ",
-      "(see www.r-inla.org/download-install)"
+      "(see https://www.r-inla.org/download/)"
     ))
   }
   if (missing(result.inla)) {

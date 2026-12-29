@@ -393,6 +393,7 @@ static void shape_int(int * Mp, int * Mi, double * Mv, double * a,double * b, in
   }
 
   const int nP = setup_threads(n_threads);
+  used_with_openmp(nP);
   setup_seed(seed_provided, seed_in);
 
   // Sums over the samples of all batches, the sums of squared deviations

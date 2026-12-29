@@ -108,7 +108,7 @@
 #' given for the locations, for example as the mesh.
 #'
 #' @note This function requires the `INLA` package, which is not a CRAN
-#' package.  See <https://www.r-inla.org/download-install> for easy
+#' package.  See <https://www.r-inla.org/download/> for easy
 #' installation instructions.
 #' @author David Bolin \email{davidbolin@@gmail.com}
 #' @seealso [excursions.regions()], [excursions.inla()]
@@ -175,7 +175,7 @@ excursions.regions.inla <- function(result.inla,
                                     tol = NULL,
                                     size.tol = 0.001) {
   if (!requireNamespace("INLA", quietly = TRUE)) {
-    stop("This function requires the INLA package (see www.r-inla.org/download-install)")
+    stop("This function requires the INLA package (see https://www.r-inla.org/download/)")
   }
   growth <- match.arg(growth)
   if (missing(result.inla)) {

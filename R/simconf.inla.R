@@ -66,7 +66,7 @@
 #'
 #'
 #' @note This function requires the `INLA` package, which is not a CRAN package.
-#' See <https://www.r-inla.org/download-install> for easy installation instructions.
+#' See <https://www.r-inla.org/download/> for easy installation instructions.
 #' @author David Bolin \email{davidbolin@@gmail.com}
 #' @references Bolin et al. (2015) *Statistical prediction of global sea level
 #' from global temperature*, Statistica Sinica, vol 25, pp 351-367.
@@ -119,7 +119,7 @@ simconf.inla <- function(result.inla,
                          inla.sample = TRUE,
                          tol = NULL) {
   if (!requireNamespace("INLA", quietly = TRUE)) {
-    stop("This function requires the INLA package (see www.r-inla.org/download-install)")
+    stop("This function requires the INLA package (see https://www.r-inla.org/download/)")
   }
   if (missing(result.inla)) {
     stop("Must supply INLA result object")

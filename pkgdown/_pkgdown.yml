@@ -79,6 +79,7 @@ reference:
     contents:
     - exc_safe_inla
     - excursions.variances
+    - selected.inverse
     - local_exc_testthat
     - require.nowarnings
     - summary.excurobj

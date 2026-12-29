@@ -144,7 +144,7 @@ computational costs.
 }
 \note{
 This function requires the \code{INLA} package, which is not a CRAN
-package.  See \url{https://www.r-inla.org/download-install} for easy
+package.  See \url{https://www.r-inla.org/download/} for easy
 installation instructions.
 }
 \examples{

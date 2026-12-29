@@ -24,6 +24,9 @@
   marginal probabilities. Such nodes are now treated as always being in
   their limits, which makes `excursions.inla()` with `QC` as fast as with
   `EB`.
+* New function `selected.inverse()` that computes the elements of the inverse of
+  a sparse precision matrix in the pattern of its Cholesky factor, or in a given
+  pattern, from the matrix or from its Cholesky factor.
 * The marginal variances and the selected inverse are now computed in parallel, 
   over the subtrees of the elimination tree, and `max.threads` of 
   `excursions.variances()` is now used. 
