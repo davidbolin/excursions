@@ -235,7 +235,7 @@ have higher computational costs.
 ## Note
 
 This function requires the `INLA` package, which is not a CRAN package.
-See <https://www.r-inla.org/download-install> for easy installation
+See <https://www.r-inla.org/download/> for easy installation
 instructions.
 
 ## References

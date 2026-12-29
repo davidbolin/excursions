@@ -69,6 +69,8 @@
   : Load INLA safely for examples and tests
 - [`excursions.variances()`](https://davidbolin.github.io/excursions/reference/excursions.variances.md)
   : Calculate variances from a sparse precision matrix
+- [`selected.inverse()`](https://davidbolin.github.io/excursions/reference/selected.inverse.md)
+  : Selected inverse of a sparse precision matrix
 - [`local_exc_safe_inla()`](https://davidbolin.github.io/excursions/reference/local_exc_testthat.md)
   : Unit test helpers
 - [`require.nowarnings()`](https://davidbolin.github.io/excursions/reference/require.nowarnings.md)

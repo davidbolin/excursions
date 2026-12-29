@@ -305,9 +305,9 @@ reg <- excursions.regions.inla(r, stk,
   max.threads = 2, seed = 1
 )
 lengths(reg$regions)
-#> [1] 96 46 22 18
+#> [1] 93 45 20 18 11
 reg$P
-#> [1] 0.9001157 0.9003978 0.9033890 0.9065174
+#> [1] 0.9012082 0.9005935 0.9021328 0.9143247 0.9052316
 ```
 
 The function returns the regions as indices of the nodes in the `"prd"`
@@ -379,9 +379,9 @@ print(data.frame(
   )
 ))
 #>                       P2
-#> n.level = 1 9.999635e-01
-#> n.level = 2 1.137090e-01
-#> n.level = 3 4.747754e-05
+#> n.level = 1 9.999809e-01
+#> n.level = 2 1.125643e-01
+#> n.level = 3 5.608387e-05
 #> n.level = 4 0.000000e+00
 ```
 
