@@ -102,7 +102,7 @@ test_that("excursions.regions.inla, inlabru", {
   for (R in res$regions) {
     mask <- integer(mesh$n)
     mask[R] <- 1L
-    lab <- .Call("regions_components", G@p, G@i, mask, PACKAGE = "excursions")
+    lab <- .Call(excursions:::C_regions_components, G@p, G@i, mask)
     expect_equal(max(lab), 1L)
   }
 })

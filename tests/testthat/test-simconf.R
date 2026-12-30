@@ -28,7 +28,7 @@ test_that("Simconf gives the marginal bounds in the right order", {
   ## a.marginal and b.marginal used to be swapped
   d <- testdata.spde(6)
   r <- simconf(alpha = 0.1, mu = d$mu, Q = d$Q, seed = d$seed, max.threads = 1, n.iter = 1000)
-  sd <- sqrt(excursions.variances(Q = d$Q))
+  sd <- sqrt(excursions.variances(Q = d$Q, max.threads = 2))
   expect_equal(r$a.marginal, d$mu + qnorm(0.05) * sd, tolerance = 1e-10)
   expect_equal(r$b.marginal, d$mu + qnorm(0.95) * sd, tolerance = 1e-10)
   expect_true(all(r$a < r$a.marginal & r$a.marginal < r$mean))

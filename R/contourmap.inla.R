@@ -272,7 +272,7 @@ contourmap.inla <- function(result.inla,
   ind.original <- ind.stack.original
 
   i <- private.mode.config(result.inla)
-  config <- private.get.config(result.inla, i)
+  config <- private.get.config(result.inla, i, max.threads)
   indices <- rep(FALSE, length(config$mu))
   indices[ind] <- TRUE
 

@@ -264,13 +264,15 @@ excursions.regions.inla <- function(result.inla,
   rho[ind] <- rho.ind
 
   ## The configurations, with weights given by the posterior densities
-  mode.config <- private.get.config(result.inla, private.mode.config(result.inla))
+  mode.config <- private.get.config(
+    result.inla, private.mode.config(result.inla), max.threads
+  )
   if (method == "EB" || method == "QC") {
     configs <- list(mode.config)
   } else {
     n.theta <- result.inla$misc$configs$nconfig
     configs <- lapply(seq_len(n.theta), function(i) {
-      private.get.config(result.inla, i)
+      private.get.config(result.inla, i, max.threads)
     })
     ## The configuration with the largest posterior density first, since the
     ## regions are grown using its correlations

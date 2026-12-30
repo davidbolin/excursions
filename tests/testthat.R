@@ -9,4 +9,10 @@
 library(testthat)
 library(excursions)
 
+# CRAN allows at most two cores. Some tests use two threads, so run the test
+# files in a single process there.
+if (!identical(tolower(Sys.getenv("NOT_CRAN")), "true")) {
+  Sys.setenv(TESTTHAT_PARALLEL = "false")
+}
+
 test_check("excursions")

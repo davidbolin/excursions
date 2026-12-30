@@ -91,6 +91,33 @@ jobs:
              rcmdcheck
              rmarkdown
 
+      - name: Install the macOS binary of INLA if it is missing
+        if: runner.os == 'macOS'
+        run: |
+          # R-devel looks for binary packages in bin/macos/arm64, but INLA has
+          # them in bin/macosx/sonoma-arm64, so INLA is installed from source,
+          # which does not include the inla program for macOS
+          inla.run <- function() {
+            system.file("bin/mac.arm64/64bit/inla.run", package = "INLA")
+          }
+          if (!nzchar(inla.run())) {
+            options(timeout = 600)
+            url <- paste0(
+              "https://inla.r-inla-download.org/R/testing/bin/macosx/",
+              "sonoma-arm64/contrib/", getRversion()[, 1:2]
+            )
+            lib <- dirname(find.package("INLA"))
+            pkg <- download.packages("INLA", tempdir(),
+              contriburl = url, available = available.packages(url, filters = "duplicates"),
+              type = "source"
+            )
+            unlink(file.path(lib, "INLA"), recursive = TRUE)
+            untar(pkg[1, 2], exdir = lib)
+          }
+          stopifnot(nzchar(inla.run()))
+          print(packageVersion("INLA"))
+        shell: Rscript {0}
+
       - name: Session info
         run: |
           options(width = 100)

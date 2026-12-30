@@ -89,9 +89,8 @@ selected.inverse <- function(Q, L = NULL, pattern = NULL, max.threads = 0) {
     L <- as(L, "generalMatrix")
   }
 
-  z <- .Call("Qinv_selected", L@p, L@i, as.double(L@x),
-    as.integer(max.threads),
-    PACKAGE = "excursions"
+  z <- .Call(C_Qinv_selected, L@p, L@i, as.double(L@x),
+    as.integer(max.threads)
   )
   if (!all(is.finite(z))) {
     stop("The selected inverse could not be computed. The matrix may not be ",

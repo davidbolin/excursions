@@ -192,7 +192,7 @@ private.mode.config <- function(result) {
   ))
 }
 
-private.get.config <- function(result, i) {
+private.get.config <- function(result, i, max.threads = 0) {
   mu <- result$misc$configs$config[[i]]$mean
   Q <- forceSymmetric(result$misc$configs$config[[i]]$Q)
   Qinv <- result$misc$configs$config[[i]]$Qinv
@@ -202,7 +202,7 @@ private.get.config <- function(result, i) {
     ## Linear predictor added by inla.add.linearpredictor(). The Qinv of INLA
     ## is only for the latent field, so compute the selected inverse of the
     ## joint precision, and keep its covariances on the pattern of Q.
-    sel <- private.selected.inverse(Q)
+    sel <- private.selected.inverse(Q, max.threads = max.threads)
     vars <- c(sel$vars[seq_len(n.pred)], vars)
     Qt <- as(Matrix::triu(Q), "TsparseMatrix")
     Qinv <- Matrix::sparseMatrix(

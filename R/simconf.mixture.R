@@ -211,7 +211,7 @@ simconf.mixture <- function(alpha,
       cind <- reo <- rep(1, n)
       cind[!ind] <- 0
       Q_ipx <- private.sparse.get_ipx(Q[[1]])
-      out <- .C("reordering",
+      out <- .C(C_reordering,
         nin = as.integer(n), Mp = as.integer(Q_ipx$p),
         Mi = as.integer(Q_ipx$i), reo = as.integer(reo),
         cind = as.integer(cind)
@@ -231,7 +231,7 @@ simconf.mixture <- function(alpha,
       mu.m[k, ] <- mu[[k]][reo]
       if (compute.vars) {
         ## The factor is for the reordered field; store in the original order
-        vars[[k]] <- excursions.variances(L = Q.chol[[k]])[ireo]
+        vars[[k]] <- excursions.variances(L = Q.chol[[k]], max.threads = max.threads)[ireo]
       }
       sd.m[k, ] <- sqrt(vars[[k]][reo])
     }

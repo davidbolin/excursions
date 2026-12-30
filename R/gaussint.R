@@ -234,7 +234,7 @@ gaussint <- function(mu,
         cind[inf.ind] <- 0
         reo <- rep(0, n)
         Q_ipx <- private.sparse.get_ipx(Q)
-        out <- .C("reordering",
+        out <- .C(C_reordering,
           nin = as.integer(n), Mp = as.integer(Q_ipx$p),
           Mi = as.integer(Q_ipx$i), reo = as.integer(reo),
           cind = as.integer(cind)
@@ -310,11 +310,10 @@ gaussint <- function(mu,
   )
 
   L_ipx <- private.sparse.get_ipx(L)
-  out <- .Call("shapeIntCall",
+  out <- .Call(C_shapeIntCall,
     as.integer(L_ipx$p), as.integer(L_ipx$i), as.double(L_ipx$x),
     as.double(a), as.double(b), as.integer(opts), as.double(lim),
-    as.integer(seed.in), as.double(adapt),
-    PACKAGE = "excursions"
+    as.integer(seed.in), as.double(adapt)
   )
 
   P <- out$Pv[1]

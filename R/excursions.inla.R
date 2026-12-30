@@ -303,7 +303,7 @@ excursions.inla <- function(result.inla,
 
   n.theta <- result.inla$misc$configs$nconfig
   i <- private.mode.config(result.inla)
-  config <- private.get.config(result.inla, i)
+  config <- private.get.config(result.inla, i, max.threads)
 
   if (verbose) {
     cat("Calculating excursion function using the ", method, " method\n")
@@ -330,7 +330,7 @@ excursions.inla <- function(result.inla,
         cat("Configuration ", i, " of ", n.theta, "\n")
       }
 
-      conf.i <- private.get.config(result.inla, i)
+      conf.i <- private.get.config(result.inla, i, max.threads)
       lw[i] <- conf.i$lp
       res[[i]] <- excursions(
         alpha = alpha, u = 0, mu = conf.i$mu - u.t,
@@ -359,7 +359,7 @@ excursions.inla <- function(result.inla,
         cat("Configuration ", i, " of ", n.theta, "\n")
       }
 
-      conf.i <- private.get.config(result.inla, i)
+      conf.i <- private.get.config(result.inla, i, max.threads)
       lw[i] <- conf.i$lp
       # INLA sets the formula environment to NULL, but
       # keeps the .parent.frame intact (2024-10-31).

@@ -104,9 +104,8 @@ excursions.variances <- function(L, Q, max.threads = 0) {
     L <- as(L, "generalMatrix")
   }
 
-  variances <- .Call("Qinv", L@p, L@i, as.double(L@x), lower,
-    as.integer(max.threads),
-    PACKAGE = "excursions"
+  variances <- .Call(C_Qinv, L@p, L@i, as.double(L@x), lower,
+    as.integer(max.threads)
   )
 
   if (is.null(perm)) {
@@ -121,7 +120,7 @@ excursions.variances <- function(L, Q, max.threads = 0) {
 ## OpenMP support of the installed package: whether it was compiled with
 ## OpenMP, and the default and maximal number of threads
 private.openmp.info <- function() {
-  .Call("excursions_openmp_info", PACKAGE = "excursions")
+  .Call(C_excursions_openmp_info)
 }
 
 
@@ -277,7 +276,7 @@ private.chain.reach <- function(rho, a, b, vars, cov, Q, lim, margin = 100) {
   i <- i[ok]
   j <- j[ok]
   r <- pmin(pmax(r[ok], -1), 1)
-  p2 <- .Call("regions_bvn_lower", -h[i], -h[j], r, PACKAGE = "excursions")
+  p2 <- .Call(C_regions_bvn_lower, -h[i], -h[j], r)
   ## Probability of the later node conditionally on the earlier node
   later <- ifelse(pos[i] > pos[j], i, j)
   earlier <- ifelse(pos[i] > pos[j], j, i)
@@ -313,7 +312,7 @@ private.camd <- function(Q, cind) {
   merged <- cumsum(!(single & c(FALSE, single[-length(single)])))
   cind.merged <- merged[match(cind, sets)] - 1L
 
-  out <- .C("reordering",
+  out <- .C(C_reordering,
     nin = as.integer(n), Mp = as.integer(Q_ipx$p),
     Mi = as.integer(Q_ipx$i), reo = integer(n),
     cind = as.integer(cind.merged)
@@ -763,7 +762,7 @@ excursions.rand <- function(n, seed, n.threads = 1) {
 
   x <- rep(0, n)
   opt <- c(n, n.threads, seed_provided)
-  out <- .C("testRand",
+  out <- .C(C_testRand,
     opt = as.integer(opt),
     x = as.double(x),
     seed_in = as.integer(seed.in)

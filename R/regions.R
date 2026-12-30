@@ -312,7 +312,7 @@ private.regions <- function(alpha, u, configs, weights, type, qc, rho, G, ind,
   for (j in seq_len(n.conf)) {
     cf <- configs[[j]]
     if (is.null(cf$vars)) {
-      cf$vars <- excursions.variances(Q = cf$Q)
+      cf$vars <- excursions.variances(Q = cf$Q, max.threads = max.threads)
     }
     if (is.null(rho)) {
       cf$marg <- excursions.marginals(
@@ -360,10 +360,9 @@ private.regions <- function(alpha, u, configs, weights, type, qc, rho, G, ind,
     r <- sel$cov(G.row[e], G.col[e]) / (sd[G.row[e]] * sd[G.col[e]])
     known <- !is.na(r)
     qe <- numeric(length(e))
-    qe[known] <- .Call("regions_bvn_lower",
+    qe[known] <- .Call(C_regions_bvn_lower,
       as.double(h[G.row[e][known]]), as.double(h[G.col[e][known]]),
-      as.double(r[known]),
-      PACKAGE = "excursions"
+      as.double(r[known])
     )
     key.e <- G.row[e] * (n + 1) + G.col[e]
     key <- pmin(G.row, G.col) * (n + 1) + pmax(G.row, G.col)
@@ -372,8 +371,7 @@ private.regions <- function(alpha, u, configs, weights, type, qc, rho, G, ind,
   }
 
   components <- function(mask) {
-    .Call("regions_components", G@p, G@i, as.integer(mask),
-      PACKAGE = "excursions"
+    .Call(C_regions_components, G@p, G@i, as.integer(mask)
     )
   }
 
@@ -391,9 +389,8 @@ private.regions <- function(alpha, u, configs, weights, type, qc, rho, G, ind,
     beaten <- z[s] > z[r] | (z[s] == z[r] & s < r)
     lmax <- setdiff(nodes, r[beaten])
     if (min.prominence > 0 && length(lmax) > 1) {
-      prom <- .Call("regions_prominence", G@p, G@i, as.double(z),
-        as.integer(nodes[order(-z[nodes], nodes)]),
-        PACKAGE = "excursions"
+      prom <- .Call(C_regions_prominence, G@p, G@i, as.double(z),
+        as.integer(nodes[order(-z[nodes], nodes)])
       )
       prom[is.nan(prom)] <- 0
       lmax <- lmax[prom[lmax] >= min.prominence]
@@ -407,9 +404,8 @@ private.regions <- function(alpha, u, configs, weights, type, qc, rho, G, ind,
   ## result also contains the nodes that determine it, which are the region
   ## and the next node in the growth order.
   grow <- function(start, mask) {
-    ord <- .Call("regions_grow", G@p, G@i, as.double(q), as.double(fail),
-      as.double(-h), as.integer(mask), as.integer(start), growth == "bound",
-      PACKAGE = "excursions"
+    ord <- .Call(C_regions_grow, G@p, G@i, as.double(q), as.double(fail),
+      as.double(-h), as.integer(mask), as.integer(start), growth == "bound"
     )
     K <- length(ord)
     ## The first node of the growth order is integrated first, that is, it is
@@ -737,9 +733,8 @@ private.selected.inverse.factor <- function(L, perm = NULL, max.threads = 0) {
   if (is.null(perm)) {
     perm <- seq_len(n)
   }
-  z <- .Call("Qinv_selected", L@p, L@i, as.double(L@x),
-    as.integer(max.threads),
-    PACKAGE = "excursions"
+  z <- .Call(C_Qinv_selected, L@p, L@i, as.double(L@x),
+    as.integer(max.threads)
   )
   vars <- numeric(n)
   vars[perm] <- z[L@p[-(n + 1)] + 1L]
@@ -785,7 +780,7 @@ private.regions.probe.call <- function(a, b, pa, pb, probe, reo, Q, K,
     seed.provided <- 0L
   }
   L_ipx <- private.sparse.get_ipx(L)
-  out <- .C("shapeIntProbe",
+  out <- .C(C_shapeIntProbe,
     Mp = as.integer(L_ipx$p), Mi = as.integer(L_ipx$i),
     Mv = as.double(L_ipx$x), a = as.double(a), b = as.double(b),
     opts = as.integer(c(n, K, max.size, n.threads, seed.provided)),
@@ -796,8 +791,7 @@ private.regions.probe.call <- function(a, b, pa, pb, probe, reo, Q, K,
     ## first batch has 1000 samples otherwise. The error of the probability
     ## of the region is controlled, which bounds the errors of the probes.
     adapt = as.double(c(if (is.null(tol)) 0 else tol, 0, 1000, 0)),
-    K_used = integer(1),
-    PACKAGE = "excursions"
+    K_used = integer(1)
   )
   P <- E <- numeric(n)
   P[reo] <- out$Pp

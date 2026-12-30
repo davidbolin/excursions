@@ -175,7 +175,7 @@ simconf.inla <- function(result.inla,
 
   if (method == "EB") {
     i <- private.mode.config(result.inla)
-    config <- private.get.config(result.inla, i)
+    config <- private.get.config(result.inla, i, max.threads)
     res <- simconf(
       alpha = alpha, mu = config$mu, Q = config$Q,
       vars = config$vars, n.iter = n.iter, ind = ind,
@@ -187,7 +187,7 @@ simconf.inla <- function(result.inla,
     mu <- Q <- vars <- list()
     w <- rep(0, n.theta)
     for (i in 1:n.theta) {
-      config <- private.get.config(result.inla, i)
+      config <- private.get.config(result.inla, i, max.threads)
       mu[[i]] <- config$mu
       Q[[i]] <- config$Q
       vars[[i]] <- config$vars

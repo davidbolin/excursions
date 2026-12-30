@@ -226,7 +226,7 @@ test_that("Excursion sets are unchanged", {
   expect_equal(c(F = ref.summary(r$F), E = ref.summary(r$E)), REF$ex.ind,
     tolerance = tol
   )
-  rho <- pnorm(d$mu - 0.5, sd = 1.2 * sqrt(excursions.variances(Q = d$Q)))
+  rho <- pnorm(d$mu - 0.5, sd = 1.2 * sqrt(excursions.variances(Q = d$Q, max.threads = 2)))
   r <- excursions(
     alpha = 0.1, u = 0.5, mu = d$mu, Q = d$Q, type = ">",
     seed = d$seed, max.threads = 1, n.iter = 2000,
@@ -302,10 +302,10 @@ test_that("Constrained reordering with merged constraint sets", {
   ## as calling CAMD with all the sets
   camd <- function(Q, cind) {
     Q <- excursions:::private.as.dgCMatrix(Q)
-    out <- .C("reordering",
+    out <- .C(excursions:::C_reordering,
       nin = as.integer(nrow(Q)), Mp = as.integer(Q@p),
       Mi = as.integer(Q@i), reo = integer(nrow(Q)),
-      cind = as.integer(cind), PACKAGE = "excursions"
+      cind = as.integer(cind)
     )
     out$reo + 1L
   }
@@ -371,7 +371,7 @@ test_that("Excursions with adaptive number of iterations and alpha = 1", {
 test_that("Excursions with covariances fixes fewer nodes and gives the same results", {
   d <- testdata.spde(30)
   Q <- as(d$Q, "CsparseMatrix")
-  sel <- excursions:::private.selected.inverse(Q)
+  sel <- excursions:::private.selected.inverse(Q, max.threads = 2)
   Qt <- as(Matrix::triu(Q), "TsparseMatrix")
   ## Upper triangle on the pattern of Q, as the Qinv of INLA
   Qinv <- Matrix::sparseMatrix(
@@ -411,7 +411,7 @@ test_that("Excursions with covariances fixes fewer nodes and gives the same resu
 test_that("Excursions adds nodes if the integration does not stop among the fixed nodes", {
   d <- testdata.spde(20)
   Q <- as(d$Q, "CsparseMatrix")
-  vars <- excursions.variances(Q = Q)
+  vars <- excursions.variances(Q = Q, max.threads = 2)
   marg <- excursions.marginals(type = ">", vars = vars, mu = d$mu, u = 0)
   lims <- excursions.setlimits(marg, vars, ">", FALSE, 0, d$mu)
   run <- function(n.fixed) {
@@ -456,7 +456,7 @@ test_that("Excursions checks Qinv", {
 test_that("The reach estimate allows nodes without limits", {
   d <- testdata.spde(20)
   Q <- as(d$Q, "CsparseMatrix")
-  sel <- excursions:::private.selected.inverse(Q)
+  sel <- excursions:::private.selected.inverse(Q, max.threads = 2)
   marg <- excursions.marginals(type = ">", vars = sel$vars, mu = d$mu, u = 0)
   lims <- excursions.setlimits(marg, sel$vars, ">", FALSE, 0, d$mu)
   k0 <- excursions:::private.chain.reach(
@@ -481,7 +481,10 @@ test_that("The reach estimate allows nodes without limits", {
 
 test_that("Excursions with size.tol", {
   d <- testdata.spde(30)
-  args <- list(alpha = 0.1, u = -1, mu = d$mu, Q = d$Q, type = ">", seed = d$seed)
+  args <- list(
+    alpha = 0.1, u = -1, mu = d$mu, Q = d$Q, type = ">", seed = d$seed,
+    max.threads = 1
+  )
   r.fixed <- do.call(excursions, c(args, list(size.tol = NULL, n.iter = 10000)))
   expect_equal(r.fixed$meta$n.iter.used, 10000)
   ## A large set needs fewer iterations for a target of 0.5%, and has almost
@@ -498,7 +501,10 @@ test_that("Excursions with size.tol", {
   expect_lte(r$meta$n.iter.used, 20000)
   ## For a small set the target is half a node, and the size is close to
   ## the one with many iterations
-  small <- list(alpha = 0.1, u = 1, mu = d$mu, Q = d$Q, type = ">", seed = d$seed)
+  small <- list(
+    alpha = 0.1, u = 1, mu = d$mu, Q = d$Q, type = ">", seed = d$seed,
+    max.threads = 1
+  )
   r <- do.call(excursions, c(small, list(n.iter = 3000, size.tol = 0.005)))
   r.many <- do.call(excursions, c(small, list(n.iter = 1e5, size.tol = NULL)))
   expect_gt(sum(r$E), 0)
@@ -507,14 +513,15 @@ test_that("Excursions with size.tol", {
   expect_lte(abs(sum(r$E) - sum(r.many$E)), 2)
   ## An empty set is exact after the first batch
   r <- excursions(
-    alpha = 0.1, u = 10, mu = d$mu, Q = d$Q, type = ">", seed = d$seed
+    alpha = 0.1, u = 10, mu = d$mu, Q = d$Q, type = ">", seed = d$seed,
+    max.threads = 1
   )
   expect_equal(sum(r$E), 0)
   expect_equal(r$meta$n.iter.used, 1000)
   ## Without a set, n.iter iterations are used
   r <- excursions(
     alpha = 1, u = 0, mu = d$mu, Q = d$Q, type = ">", seed = d$seed,
-    n.iter = 3000
+    n.iter = 3000, max.threads = 1
   )
   expect_equal(r$meta$n.iter.used, 3000)
   expect_null(r$meta$size.tol)

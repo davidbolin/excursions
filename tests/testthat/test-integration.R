@@ -130,7 +130,7 @@ test_that("Integration results are unchanged", {
     tolerance = tol
   )
   ## Very narrow intervals, where samples can get negligible weights
-  sd <- sqrt(excursions.variances(Q = d$Q))
+  sd <- sqrt(excursions.variances(Q = d$Q, max.threads = 2))
   k <- seq(5, 95, by = 10)
   a.n <- a
   b.n <- b
@@ -279,7 +279,7 @@ test_that("Integration does not depend on the number of threads", {
   ## number of samples, so the results are the same for any number of threads
   for (n.iter in c(1000, 4000, 10000)) {
     r1 <- gaussint(Q = d$Q, a = a, b = b, seed = d$seed, max.threads = 1, n.iter = n.iter)
-    for (threads in c(2, 3, 8)) {
+    for (threads in threads.cran(c(2, 3, 8))) {
       expect_identical(
         gaussint(Q = d$Q, a = a, b = b, seed = d$seed, max.threads = threads, n.iter = n.iter),
         r1
@@ -289,10 +289,10 @@ test_that("Integration does not depend on the number of threads", {
   ## Also with lim, where the threads synchronise after groups of rows, and
   ## with adaptive batches
   r1 <- gaussint(Q = d$Q, a = a, b = b, seed = d$seed, max.threads = 1, lim = 0.5)
-  r2 <- gaussint(Q = d$Q, a = a, b = b, seed = d$seed, max.threads = 4, lim = 0.5)
+  r2 <- gaussint(Q = d$Q, a = a, b = b, seed = d$seed, max.threads = threads.cran(4), lim = 0.5)
   expect_identical(r2, r1)
   r1 <- gaussint(Q = d$Q, a = a, b = b, seed = d$seed, max.threads = 1, tol = 2e-3)
-  r2 <- gaussint(Q = d$Q, a = a, b = b, seed = d$seed, max.threads = 4, tol = 2e-3)
+  r2 <- gaussint(Q = d$Q, a = a, b = b, seed = d$seed, max.threads = threads.cran(4), tol = 2e-3)
   expect_gt(r1$n.iter, 1000)
   expect_identical(r2, r1)
 })

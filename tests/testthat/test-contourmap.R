@@ -74,7 +74,7 @@ test_that("Contour maps compute the variances once", {
   expect_equal(n.calls, 1)
 
   ## The results are the same as when the variances are supplied
-  vars <- variances(Q = d$Q)
+  vars <- variances(Q = d$Q, max.threads = 2)
   r.vars <- contourmap(d$mu, d$Q,
     vars = vars,
     n.levels = 3, seed = d$seed, alpha = 0.1, max.threads = 1,

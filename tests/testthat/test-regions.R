@@ -22,7 +22,7 @@ test_that("Bivariate normal probabilities", {
     h = c(-3, -0.4, 0.7, 2.5), k = c(-2.2, 0.9, 3),
     r = c(-0.99, -0.95, -0.5, 0, 0.6, 0.93, 0.98)
   )
-  p <- .Call("regions_bvn_lower", g$h, g$k, g$r, PACKAGE = "excursions")
+  p <- .Call(excursions:::C_regions_bvn_lower, g$h, g$k, g$r)
   expect_equal(p, mapply(ref, g$h, g$k, g$r), tolerance = 1e-10)
 })
 
@@ -34,7 +34,7 @@ test_that("Selected inverse", {
   Q <- kronecker(Diagonal(m), D) + kronecker(D, Diagonal(m))
   Q <- Q %*% Q
   S <- solve(as.matrix(Q))
-  sel <- private.selected.inverse(Q)
+  sel <- private.selected.inverse(Q, max.threads = 2)
   expect_equal(sel$vars, diag(S), tolerance = 1e-10)
   tr <- summary(as(Q, "generalMatrix"))
   expect_equal(sel$cov(tr$i, tr$j), S[cbind(tr$i, tr$j)], tolerance = 1e-10)
@@ -47,13 +47,11 @@ test_that("Prominence of local maxima", {
   z <- c(0, 3, 1, 2, 0.5, 4, 0)
   n <- length(z)
   G <- private.regions.graph(bandSparse(n, k = 1, symmetric = TRUE), NULL, n)
-  prom <- .Call("regions_prominence", G@p, G@i, z, as.integer(order(-z)),
-    PACKAGE = "excursions"
+  prom <- .Call(excursions:::C_regions_prominence, G@p, G@i, z, as.integer(order(-z))
   )
   expect_equal(prom, c(0, 2.5, 0, 1, 0, Inf, 0))
   ## Within a subset of the nodes, the components are separate
-  prom <- .Call("regions_prominence", G@p, G@i, z, as.integer(c(2, 4, 3, 1)),
-    PACKAGE = "excursions"
+  prom <- .Call(excursions:::C_regions_prominence, G@p, G@i, z, as.integer(c(2, 4, 3, 1))
   )
   expect_equal(prom, c(0, Inf, 0, 1, 0, 0, 0))
 })

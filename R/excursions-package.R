@@ -44,7 +44,7 @@
 #' estimated using Monte Carlo methods.}
 #' }
 #' Other noteworthy functions relating to contourmaps are [tricontour()] and
-#' [tricontourmap()], which compute contour curves for functinos defined on
+#' [tricontourmap()], which compute contour curves for functions defined on
 #' triangulations, as well as [contourmap.colors()] which can be used to
 #' compute appropriate colors for displaying contour maps.
 #'
@@ -72,6 +72,6 @@
 #' @importFrom methods as is
 #' @importFrom stats optimize pnorm qnorm quantile rnorm uniroot
 #' @import Matrix
-#' @useDynLib excursions, .registration = TRUE
+#' @useDynLib excursions, .registration = TRUE, .fixes = "C_"
 #' @aliases excursions-package
 "_PACKAGE"

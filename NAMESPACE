@@ -49,4 +49,4 @@ importFrom(stats,
   rnorm,
   uniroot
 )
-useDynLib(excursions, .registration = TRUE)
+useDynLib(excursions, .registration = TRUE, .fixes = "C_")

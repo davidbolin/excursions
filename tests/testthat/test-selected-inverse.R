@@ -50,10 +50,10 @@ test_that("selected.inverse with a pattern", {
   V <- selected.inverse(L = L, pattern = Matrix::Diagonal(n), max.threads = 1)
   expect_equal(Matrix::diag(V), diag(S), tolerance = 1e-10, ignore_attr = TRUE)
   L <- Matrix::Cholesky(Q, LDL = FALSE, perm = FALSE, super = FALSE)
-  expect_error(selected.inverse(L = L, pattern = M), "not contained")
-  expect_error(selected.inverse(Q, pattern = Matrix::Diagonal(2)), "same size")
+  expect_error(selected.inverse(L = L, pattern = M, max.threads = 1), "not contained")
+  expect_error(selected.inverse(Q, pattern = Matrix::Diagonal(2), max.threads = 1), "same size")
   M <- Matrix::sparseMatrix(i = 1, j = 2, x = 1, dims = c(n, n))
-  expect_error(selected.inverse(Q, pattern = M), "symmetric")
+  expect_error(selected.inverse(Q, pattern = M, max.threads = 1), "symmetric")
 })
 
 test_that("selected.inverse fails for invalid input", {

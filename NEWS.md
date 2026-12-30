@@ -118,12 +118,10 @@
   failed with a `non-conformable arguments` error.
 * Faster marginal variances in `excursions.variances()`, and therefore in
   most other functions, using a scatter-based Takahashi recursion on the
-  pattern of the Cholesky factor. The argument `max.threads` of 
-  `excursions.variances()` is no longer used.
+  pattern of the Cholesky factor.
 * Faster sequential importance sampling in `gaussint()`, `excursions()`,
   `contourmap()` and `simconf()`. With several threads, all of the work is
-  now done in parallel, and the results for a given seed only depend on the
-  number of threads. Results for a single thread are unchanged.
+  now done in parallel.
 * Faster `tricontour()`, `tricontourmap()` and `continuous()`, which were
   quadratic in the number of contour segments, and faster `simconf.mc()`,
   `excursions.mc()`, `contourmap.mc()`, `simconf.mixture()` and
@@ -157,6 +155,10 @@
   limits of the mixture quantiles had to be extended.
 * `simconf.mc()` no longer prints the estimated level.
 * `excursions.variances()` accepts supernodal Cholesky factors.
+* `max.threads` is now also used for the marginal variances in
+  `simconf.mixture()`, `excursions.regions()` and the INLA interfaces.
+* The compiled routines are now called through their registered symbols, with
+  `R_forceSymbols()`, which fixes a note in the CRAN checks.
 
 # excursions 2.5.11
  
