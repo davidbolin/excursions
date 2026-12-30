@@ -179,10 +179,10 @@ print(data.frame(
   row.names = c("EB", "QC", "NI", "NIQC")
 ))
 #>        time
-#> EB    0.380
-#> QC    0.449
-#> NI   15.137
-#> NIQC 13.577
+#> EB    0.398
+#> QC    0.459
+#> NI   15.792
+#> NIQC 14.038
 ```
 
 We can see that the `EB` and `QC` methods have similar computation times

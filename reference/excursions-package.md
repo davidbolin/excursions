@@ -73,7 +73,7 @@ Other noteworthy functions relating to contourmaps are
 [`tricontour()`](https://davidbolin.github.io/excursions/reference/tricontour.md)
 and
 [`tricontourmap()`](https://davidbolin.github.io/excursions/reference/tricontour.md),
-which compute contour curves for functinos defined on triangulations, as
+which compute contour curves for functions defined on triangulations, as
 well as
 [`contourmap.colors()`](https://davidbolin.github.io/excursions/reference/contourmap.colors.md)
 which can be used to compute appropriate colors for displaying contour
